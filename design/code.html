@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WriteFlow - AI Writing Assistant</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts for better typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols for icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#6366f1',
+              purple: '#a855f7',
+              dark: '#1e1b4b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-gradients">
+    .gradient-bg {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .text-gradient {
+      background: linear-gradient(to right, #6366f1, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+<!-- BEGIN: Navigation -->
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100" data-purpose="main-navigation">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<!-- Logo -->
+<div class="flex-shrink-0 flex items-center">
+<span class="text-2xl font-bold text-brand-indigo tracking-tight">WriteFlow</span>
+</div>
+<!-- Desktop Links -->
+<div class="hidden md:flex space-x-8 items-center">
+<a class="text-gray-600 hover:text-brand-indigo font-medium transition-colors" href="#features">Features</a>
+<a class="text-gray-600 hover:text-brand-indigo font-medium transition-colors" href="#pricing">Pricing</a>
+<a class="text-gray-600 hover:text-brand-indigo font-medium transition-colors" href="#faq">FAQ</a>
+<button class="bg-brand-indigo text-white px-5 py-2 rounded-lg font-medium hover:bg-indigo-700 transition-all">시작하기</button>
+</div>
+<!-- Mobile Menu Toggle (Simplified) -->
+<div class="md:hidden">
+<button class="text-gray-500 hover:text-gray-600 p-2" type="button">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- END: Navigation -->
+<main>
+<!-- BEGIN: Hero Section -->
+<section class="relative overflow-hidden pt-20 pb-24 lg:pt-32 lg:pb-40 gradient-bg text-white" data-purpose="hero-banner">
+<!-- Decorative circles -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 opacity-20 blur-3xl pointer-events-none">
+<div class="w-[800px] h-[800px] rounded-full bg-white/20"></div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="text-center max-w-4xl mx-auto">
+<h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+            AI와 함께 더 빠르게 <br class="hidden sm:block"/>잘 쓰세요
+          </h1>
+<p class="text-lg sm:text-xl text-indigo-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+            아이디어를 몇 초 만에 완성된 콘텐츠로 바꿔보세요. <br class="hidden sm:block"/>
+            WriteFlow는 당신의 가장 강력한 창작 파트너입니다.
+          </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="px-8 py-4 bg-white text-brand-indigo font-bold rounded-xl shadow-lg hover:bg-gray-50 transition-all text-lg" data-purpose="cta-primary">
+              무료 체험 시작
+            </button>
+<button class="px-8 py-4 bg-white/10 text-white border border-white/30 backdrop-blur-sm font-bold rounded-xl hover:bg-white/20 transition-all text-lg" data-purpose="cta-secondary">
+              데모 보기
+            </button>
+</div>
+</div>
+<!-- Dashboard Preview Placeholder -->
+<div class="mt-16 mx-auto max-w-5xl rounded-2xl border border-white/20 shadow-2xl overflow-hidden bg-slate-900/50 backdrop-blur-sm p-2">
+<div class="bg-white rounded-xl aspect-[16/9] flex items-center justify-center text-gray-400">
+<!-- Placeholder for product dashboard interface -->
+<img alt="WriteFlow Interface" class="w-full h-full object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVDiSPhkY-Yw-GYOr3jy9XV8V81-a4sQgwvW6MsMVuXPE_psoi2wGZxdlS910RNytfVcc2FAC38wDBOcscYqvOAgZuvW9uEvkFgJKGBHMiUdAitXtmyt-gA8XmrHT_xYSd133rUztdSCD2sz1IaEerDCslNsr3uIxCDKfP7GVG6mFg5HuVueolnG92KW4XoBxTqO5wnATE4uSAo1EkVHavJZDF_LnrJaRLYkKuxPG0ZfQ-eLCu9x1fYRUcoj3HJj460sFEaEdgxqOR"/>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Hero Section -->
+<!-- BEGIN: Features Section -->
+<section class="py-24 bg-white" data-purpose="product-features" id="features">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-indigo-600 font-bold tracking-wide uppercase text-sm mb-2">Features</h2>
+<p class="text-3xl sm:text-4xl font-extrabold text-gray-900">당신의 글쓰기를 변화시킬 강력한 기능</p>
+</div>
+<!-- 3x2 Feature Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:shadow-xl transition-shadow group" data-purpose="feature-card">
+<div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-indigo group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-gray-900">AI 글쓰기 어시스턴트</h3>
+<p class="text-gray-600 leading-relaxed">클릭 한 번으로 고품질의 블로그 포스트, 이메일, 마케팅 문구를 생성합니다.</p>
+</div>
+<!-- Card 2 -->
+<div class="p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:shadow-xl transition-shadow group" data-purpose="feature-card">
+<div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-indigo group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-gray-900">언제나 완벽한 문법</h3>
+<p class="text-gray-600 leading-relaxed">복잡한 문장도 실시간 교정을 통해 신뢰할 수 있는 전문적인 글쓰기를 지원합니다.</p>
+</div>
+<!-- Card 3 -->
+<div class="p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:shadow-xl transition-shadow group" data-purpose="feature-card">
+<div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-indigo group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-gray-900">브랜드 목소리 최적화</h3>
+<p class="text-gray-600 leading-relaxed">브랜드의 고유한 톤앤매너를 학습하여 모든 채널에서 일관된 목소리를 유지합니다.</p>
+</div>
+<!-- Card 4 -->
+<div class="p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:shadow-xl transition-shadow group" data-purpose="feature-card">
+<div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-indigo group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-gray-900">글로벌 다국어 지원</h3>
+<p class="text-gray-600 leading-relaxed">50개 이상의 언어로 자연스럽게 작성하며 전 세계 고객과 원활하게 소통하세요.</p>
+</div>
+<!-- Card 5 -->
+<div class="p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:shadow-xl transition-shadow group" data-purpose="feature-card">
+<div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-indigo group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-gray-900">100+ 전문 템플릿</h3>
+<p class="text-gray-600 leading-relaxed">보고서, 보도자료, 광고 카피 등 용도에 맞는 100개 이상의 검증된 템플릿을 제공합니다.</p>
+</div>
+<!-- Card 6 -->
+<div class="p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:shadow-xl transition-shadow group" data-purpose="feature-card">
+<div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-indigo group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-gray-900">실시간 협업 도구</h3>
+<p class="text-gray-600 leading-relaxed">팀원들과 실시간으로 문서를 공유하고 피드백을 주고받으며 생산성을 극대화합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Features Section -->
+<!-- BEGIN: Pricing Section -->
+<section class="py-24 bg-gray-50" id="pricing">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-indigo-600 font-bold tracking-wide uppercase text-sm mb-2">Pricing</h2>
+<p class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">합리적인 플랜으로 시작하세요</p>
+<!-- Pricing Toggle -->
+<div class="flex items-center justify-center gap-4 mt-8">
+<span class="text-gray-600 font-medium">Monthly</span>
+<button class="w-12 h-6 bg-indigo-100 rounded-full p-1 flex items-center transition-colors focus:outline-none" type="button">
+<div class="w-4 h-4 bg-brand-indigo rounded-full shadow-sm transform translate-x-0"></div>
+</button>
+<span class="text-gray-600 font-medium">Yearly <span class="text-indigo-600 text-sm font-bold">(20% OFF)</span></span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+<!-- Free Plan -->
+<div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col">
+<h3 class="text-xl font-bold text-gray-900 mb-2">Free</h3>
+<div class="mb-6">
+<span class="text-4xl font-extrabold text-gray-900">$0</span>
+<span class="text-gray-500">/month</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-green-500 mr-2 text-xl">check_circle</span>
+<span class="text-gray-600">월 5개 문서 생성</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-green-500 mr-2 text-xl">check_circle</span>
+<span class="text-gray-600">기본 문법 교정</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-green-500 mr-2 text-xl">check_circle</span>
+<span class="text-gray-600">이메일 지원</span>
+</li>
+</ul>
+<button class="w-full py-3 px-6 rounded-xl border-2 border-brand-indigo text-brand-indigo font-bold hover:bg-indigo-50 transition-colors">
+              시작하기
+            </button>
+</div>
+<!-- Pro Plan (Highlighted) -->
+<div class="bg-white p-8 rounded-2xl border-2 border-brand-indigo shadow-xl flex flex-col relative transform lg:scale-105 z-10">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-indigo text-white text-sm font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+              Most Popular
+            </div>
+<h3 class="text-xl font-bold text-gray-900 mb-2">Pro</h3>
+<div class="mb-6">
+<span class="text-4xl font-extrabold text-gray-900">$19</span>
+<span class="text-gray-500">/month</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-brand-indigo mr-2 text-xl">check_circle</span>
+<span class="text-gray-600 font-medium">무제한 문서 생성</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-brand-indigo mr-2 text-xl">check_circle</span>
+<span class="text-gray-600 font-medium">고급 AI 모델 지원</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-brand-indigo mr-2 text-xl">check_circle</span>
+<span class="text-gray-600 font-medium">우선순위 지원</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-brand-indigo mr-2 text-xl">check_circle</span>
+<span class="text-gray-600 font-medium">API 접근 권한</span>
+</li>
+</ul>
+<button class="w-full py-3 px-6 rounded-xl bg-brand-indigo text-white font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all">
+              Pro 시작하기
+            </button>
+</div>
+<!-- Enterprise Plan -->
+<div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col">
+<h3 class="text-xl font-bold text-gray-900 mb-2">Enterprise</h3>
+<div class="mb-6">
+<span class="text-4xl font-extrabold text-gray-900">$49</span>
+<span class="text-gray-500">/month</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-green-500 mr-2 text-xl">check_circle</span>
+<span class="text-gray-600">Pro의 모든 기능 포함</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-green-500 mr-2 text-xl">check_circle</span>
+<span class="text-gray-600">맞춤형 AI 학습</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-green-500 mr-2 text-xl">check_circle</span>
+<span class="text-gray-600">전담 매니저 배정</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-green-500 mr-2 text-xl">check_circle</span>
+<span class="text-gray-600">SSO 및 보안 기능</span>
+</li>
+</ul>
+<button class="w-full py-3 px-6 rounded-xl border-2 border-gray-200 text-gray-600 font-bold hover:bg-gray-50 transition-colors">
+              문의하기
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Pricing Section -->
+<!-- BEGIN: FAQ Section -->
+<section class="py-24 bg-white" id="faq">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-indigo-600 font-bold tracking-wide uppercase text-sm mb-2">FAQ</h2>
+<p class="text-3xl font-extrabold text-gray-900">자주 묻는 질문</p>
+</div>
+<div class="space-y-4">
+<!-- Question 1 -->
+<details class="group border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden" open="">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-bold text-gray-900">무료 체험은 어떻게 진행되나요?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-45 text-gray-500">add</span>
+</summary>
+<div class="p-6 pt-0 text-gray-600 leading-relaxed border-t border-gray-100/50">
+            회원 가입 즉시 Pro 플랜의 모든 기능을 14일 동안 무료로 사용해 보실 수 있습니다. 체험 기간이 종료되어도 별도의 결제 정보가 없다면 자동으로 유료 전환되지 않습니다.
+          </div>
+</details>
+<!-- Question 2 -->
+<details class="group border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-bold text-gray-900">언제든지 해지가 가능한가요?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-45 text-gray-500">add</span>
+</summary>
+<div class="p-6 pt-0 text-gray-600 leading-relaxed border-t border-gray-100/50">
+            네, 설정 페이지에서 클릭 한 번으로 언제든지 구독을 취소할 수 있습니다. 취소 후에도 남은 기간 동안은 유료 기능을 그대로 이용하실 수 있습니다.
+          </div>
+</details>
+<!-- Question 3 -->
+<details class="group border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-bold text-gray-900">내 데이터는 안전하게 보호되나요?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-45 text-gray-500">add</span>
+</summary>
+<div class="p-6 pt-0 text-gray-600 leading-relaxed border-t border-gray-100/50">
+            WriteFlow는 업계 표준 암호화 기술을 사용하며, 사용자의 동의 없이 데이터를 AI 학습에 활용하지 않습니다. 기업용 보안 규격인 SOC2를 준수합니다.
+          </div>
+</details>
+<!-- Question 4 -->
+<details class="group border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-bold text-gray-900">환불 정책은 어떻게 되나요?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-45 text-gray-500">add</span>
+</summary>
+<div class="p-6 pt-0 text-gray-600 leading-relaxed border-t border-gray-100/50">
+            유료 결제 후 7일 이내에 사용량이 거의 없는 경우 전액 환불을 요청하실 수 있습니다. 고객 지원 팀으로 문의해 주시면 신속하게 처리해 드립니다.
+          </div>
+</details>
+<!-- Question 5 -->
+<details class="group border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-bold text-gray-900">어떤 결제 수단을 지원하나요?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-45 text-gray-500">add</span>
+</summary>
+<div class="p-6 pt-0 text-gray-600 leading-relaxed border-t border-gray-100/50">
+            주요 신용카드(Visa, Mastercard, Amex)와 간편결제(Apple Pay, Google Pay)를 모두 지원합니다. 한국 사용자를 위한 카카오페이, 네이버페이도 준비되어 있습니다.
+          </div>
+</details>
+</div>
+</div>
+</section>
+<!-- END: FAQ Section -->
+<!-- BEGIN: Final CTA Section -->
+<section class="py-24 relative overflow-hidden" data-purpose="final-cta">
+<div class="absolute inset-0 gradient-bg"></div>
+<!-- Decorative circles -->
+<div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 opacity-20 blur-3xl pointer-events-none">
+<div class="w-[600px] h-[600px] rounded-full bg-white/30"></div>
+</div>
+<div class="max-w-4xl mx-auto px-4 text-center relative z-10 text-white">
+<h2 class="text-3xl sm:text-5xl font-extrabold mb-6">글쓰기의 혁명을 시작할 준비가 되셨나요?</h2>
+<p class="text-indigo-100 mb-10 text-xl font-medium">전 세계 10,000명 이상의 작가, 마케터, 비즈니스 리더와 함께하세요.</p>
+<div class="flex flex-col items-center gap-4">
+<button class="px-10 py-5 bg-white text-brand-indigo font-bold rounded-2xl shadow-2xl hover:bg-gray-50 transition-all text-xl">
+            지금 무료로 체험하기
+          </button>
+<p class="text-sm text-indigo-200 font-medium">신용카드 정보가 필요하지 않습니다.</p>
+</div>
+</div>
+</section>
+<!-- END: Final CTA Section -->
+</main>
+<!-- BEGIN: Footer -->
+<footer class="bg-white border-t border-gray-100 py-12" data-purpose="footer">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center">
+<div class="mb-4 md:mb-0">
+<span class="text-xl font-bold text-brand-indigo">WriteFlow</span>
+<p class="text-gray-400 text-sm mt-1">© 2026 WriteFlow Inc. All rights reserved.</p>
+</div>
+<div class="flex space-x-6 text-gray-500">
+<a class="hover:text-brand-indigo transition-colors" href="#">Terms</a>
+<a class="hover:text-brand-indigo transition-colors" href="#">Privacy</a>
+<a class="hover:text-brand-indigo transition-colors" href="#">Contact</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>
